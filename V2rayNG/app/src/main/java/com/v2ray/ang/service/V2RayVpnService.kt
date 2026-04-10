@@ -21,6 +21,7 @@ import com.v2ray.ang.AppConfig.LOOPBACK
 import com.v2ray.ang.BuildConfig
 import com.v2ray.ang.contracts.ServiceControl
 import com.v2ray.ang.contracts.Tun2SocksControl
+import com.v2ray.ang.handler.LocalSocksAuthManager
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.NotificationManager
 import com.v2ray.ang.handler.SettingsManager
@@ -153,6 +154,7 @@ class V2RayVpnService : VpnService(), ServiceControl {
             return
         }
 
+        LocalSocksAuthManager.prepare()
         runTun2socks()
     }
 
@@ -345,6 +347,7 @@ class V2RayVpnService : VpnService(), ServiceControl {
 
         tun2SocksService?.stopTun2Socks()
         tun2SocksService = null
+        LocalSocksAuthManager.clear()
 
         V2RayServiceManager.stopCoreLoop()
 
@@ -366,4 +369,3 @@ class V2RayVpnService : VpnService(), ServiceControl {
         }
     }
 }
-
